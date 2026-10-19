@@ -66,51 +66,30 @@ redistributed.
 
 ## Workflow
 
+The script runs top to bottom in four stages. Section numbers (§) match the
+headings in the script; the table below explains each one.
+
 ```mermaid
-flowchart TD
-    subgraph IN["Inputs (DATA_DIR)"]
-        X["MetadataFINAL.xlsx<br/>rawdata sheet"]
-        P["MetadataFINAL.xlsx<br/>precipitationdata sheet"]
-        T["Tide/*.csv<br/>NOAA predictions"]
-    end
+flowchart LR
+    IN["<b>Data</b><br/>MetadataFINAL.xlsx<br/>Tide/*.csv"]
+    PREP["<b>1. Prepare</b><br/>§0–3<br/>settings, import,<br/>clean, check"]
+    SURV["<b>2. Survival</b><br/>§5–6<br/>establishment, fate"]
+    GROW["<b>3. Growth</b><br/>§7–14<br/>models, timing,<br/>final size"]
+    SITE["<b>4. Site context</b><br/>§15–17<br/>rain, tides, map"]
+    OUT["<b>output/</b><br/>figures, tables,<br/>log"]
 
-    C0["§0 Configuration<br/>paths, final census, settings"] --> C1
-    C1["§1 Packages, locate inputs,<br/>start log"] --> C2
-    X --> C2["§2 Import and clean<br/>recode, integrity checks"]
-    C2 --> C3["§3 Derived datasets"]
-
-    C3 --> FD["final_dat<br/>final census only"]
-    C3 --> GS["growth_surv<br/>live, measurable"]
-    C3 --> DC["data_clean<br/>all censuses"]
-
-    FD --> S5["§5 Establishment<br/>Firth logistic, bootstrap, bglmer"]
-    DC --> S6["§6 Propagule fate<br/>chi-square"]
-    GS --> S7["§7 Growth mixed models<br/>LMM height, GLMM leaves"]
-    S7 --> S8["§8 Seasonality of increments"]
-    P --> S8
-    S7 --> S9["§9 Cumulative growth<br/>first to final census"]
-    GS --> S10["§10 Trajectory summaries"]
-    S9 --> S10
-    FD --> S11["§11 Final size, density"]
-    FD --> S12["§12 Pneumatophores, branching"]
-    DC --> S13["§13 Emergence timing"]
-    DC --> S14["§14 Cohort growth, dead = 0"]
-    P --> S15["§15 Precipitation"]
-    T --> S16["§16 Tides"]
-    S17["§17 Site map<br/>Esri tiles"]
-
-    S5 --> F3[/"Figure 3"/]
-    S6 --> F4[/"Figure 4"/]
-    S10 --> F5[/"Figure 5"/]
-    S13 --> FS3[/"Figure S3"/]
-    S14 --> FS6[/"Figure S6"/]
-    S15 --> FS1[/"Figure S1"/]
-    S16 --> FS2[/"Figure S2"/]
-    S17 --> F1[/"Figure 1"/]
-
-    S5 & S6 & S7 --> TB[/"tables/*.csv"/]
-    C1 -.-> LOG[/"analysis_log.txt<br/>sessionInfo.txt"/]
+    IN --> PREP
+    PREP --> SURV --> OUT
+    PREP --> GROW --> OUT
+    PREP --> SITE --> OUT
 ```
+
+| Stage | Produces |
+|---|---|
+| 1. Prepare | Clean dataset; stops if the data fail any check |
+| 2. Survival | Figures 3 and 4 |
+| 3. Growth | Figures 5, S3 and S6 |
+| 4. Site context | Figures 1, S1 and S2 |
 
 ## Logic, section by section
 
