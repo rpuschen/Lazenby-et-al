@@ -4,7 +4,13 @@
 
 # Session Data files
 .RData
-.RDataTmp
+.RDataTmp*
+
+# Analysis outputs (figures, tables, logs, map tile cache)
+output/
+
+# Excel lock files
+~$*
 
 # User-specific files
 .Ruserdata
