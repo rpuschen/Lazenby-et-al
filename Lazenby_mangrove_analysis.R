@@ -1125,7 +1125,7 @@ if (RUN_MAP) {
   dir.create(tile_cache, showWarnings = FALSE)
 
   sites <- tibble(
-    Site = c("Experimental Plot", "Bahía Tomás", "Reference Area"),
+    Site = c("Experimental Plot", "Bah\u00eda Tom\u00e1s", "Reference Area"),
     Lat  = c(10.921381, 10.924389, 10.921842),
     Long = c(-85.715519, -85.719231, -85.718708))
   sites_sf <- st_as_sf(sites, coords = c("Long", "Lat"), crs = 4326)
@@ -1154,14 +1154,14 @@ if (RUN_MAP) {
   })
 
   if (map_ok) {
-    deg_w <- function(x, d) paste0(format(abs(x), nsmall = d), "°W")
-    deg_n <- function(y, d) paste0(format(y, nsmall = d), "°N")
+    deg_w <- function(x, d) paste0(format(abs(x), nsmall = d), "\u00b0W")
+    deg_n <- function(y, d) paste0(format(y, nsmall = d), "\u00b0N")
 
     main_map <- ggplot() +
       geom_spatraster_rgb(data = main_tiles) +
       geom_sf(data = study_polygon, colour = "yellow", fill = NA,
               linewidth = 0.8, linetype = "dashed") +
-      geom_sf(data = filter(sites_sf, Site != "Bahía Tomás"),
+      geom_sf(data = filter(sites_sf, Site != "Bah\u00eda Tom\u00e1s"),
               colour = "red", fill = "red", shape = 21, size = 2.5) +
       geom_text(data = sites, aes(x = Long + 0.0005, y = Lat + 0.0002, label = Site),
                 colour = "white", fontface = "bold", size = 3.2, hjust = 0) +
