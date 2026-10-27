@@ -90,8 +90,12 @@
 ## can be overridden without editing the script by setting the environment
 ## variable LAZENBY_DATA_DIR (e.g. in ~/.Renviron). If the folder does not
 ## exist on this computer it is ignored and the search below is used instead.
-DATA_DIR <- Sys.getenv("LAZENBY_DATA_DIR",
-                       unset = "D:/OneDrive - University of Plymouth/Students/2025/Hannah Lazenby")
+DATA_DIR <- c(Sys.getenv("LAZENBY_DATA_DIR"),
+              "D:/OneDrive - University of Plymouth/Students/2025/Hannah Lazenby",         # office PC
+              file.path(Sys.getenv("USERPROFILE"), "OneDrive - University of Plymouth",
+                        "Students", "2025", "Hannah Lazenby"),                             # any Windows PC
+              "~/Library/CloudStorage/OneDrive-UniversityofPlymouth/Students/2025/Hannah Lazenby")  # Mac
+DATA_DIR <- DATA_DIR[nzchar(DATA_DIR) & dir.exists(DATA_DIR)][1]   # first one that exists; NA if none
 
 ## Input locations. Leave as NA to have the script look for them
 ## automatically: first in DATA_DIR, then in the working directory and up to
@@ -200,9 +204,13 @@ map_packages <- c("sf", "terra", "maptiles", "tidyterra", "ggspatial")
 
 needed  <- c(core_packages, if (RUN_MAP) map_packages)
 missing <- needed[!needed %in% rownames(installed.packages())]
-if (length(missing)) install.packages(missing)
+if (length(missing)) install.packages(missing, repos = "https://cloud.r-project.org")
 
 invisible(lapply(core_packages, library, character.only = TRUE))
+
+## English month names whatever the computer's language, so figure labels
+## ("%b %Y") are identical on every machine.
+invisible(Sys.setlocale("LC_TIME", "C"))
 
 ## Hmisc and MASS (loaded by lme4 internals) mask dplyr::select/summarize.
 ## dplyr::select() is therefore always written in full below.
