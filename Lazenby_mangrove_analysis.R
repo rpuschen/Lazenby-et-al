@@ -1,7 +1,7 @@
 ################################################################################
 ##
-##  FACILITATION OVERCOMES ESTABLISHMENT LIMITATION IN HYPERSALINE MANGROVE
-##  RESTORATION
+##  COMPANION PLANTING AND MANGROVE SEDIMENT INOCULATION OVERCOME
+##  ESTABLISHMENT LIMITATION IN HYPERSALINE MANGROVE RESTORATION
 ##
 ##  Lazenby et al. -- complete analysis and figure code
 ##
@@ -211,6 +211,12 @@ invisible(lapply(core_packages, library, character.only = TRUE))
 ## English month names whatever the computer's language, so figure labels
 ## ("%b %Y") are identical on every machine.
 invisible(Sys.setlocale("LC_TIME", "C"))
+
+## Satterthwaite df for every emmeans/emtrends call on lmer models, matching
+## the Type III tests from lmerTest. Without this, emmeans switches to
+## Kenward-Roger whenever the pbkrtest package happens to be installed, so the
+## reported df would depend on the computer. Estimates and p-values agree.
+emm_options(lmer.df = "satterthwaite")
 
 ## Hmisc and MASS (loaded by lme4 internals) mask dplyr::select/summarize.
 ## dplyr::select() is therefore always written in full below.

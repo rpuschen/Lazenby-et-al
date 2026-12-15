@@ -1,4 +1,4 @@
-# Facilitation overcomes establishment limitation in hypersaline mangrove restoration
+# Companion planting and mangrove sediment inoculation overcome establishment limitation in hypersaline mangrove restoration
 
 Analysis code for **Lazenby et al.** One R script,
 [`Lazenby_mangrove_analysis.R`](Lazenby_mangrove_analysis.R), reproduces every
@@ -10,7 +10,7 @@ the deposited data.
 *Avicennia germinans* propagules (n = 960) were planted in 160 plots of
 20 × 20 cm at a hydrologically rehabilitated, hypersaline former salt-works at
 Bahía Tomás, Guanacaste, Costa Rica. Treatments formed a 2 × 2 factorial of
-organic matter input (OMI) and *Sesuvium* companion planting, with 40 plots
+organic matter inoculation (OMI) with live sediment from an intact mangrove and *Sesuvium* companion planting, with 40 plots
 (240 propagules) per treatment. Individuals were censused 13 times
 (5 Sep 2025 to 12 Aug 2026) for survival, height, leaf number, branching and
 pneumatophores.
@@ -52,7 +52,8 @@ redistributed.
 
 ## How to run
 
-1. Install R (≥ 4.3). Missing CRAN packages are installed on the first run.
+1. Install R (≥ 4.3; the published results were produced with R 4.6.1, see
+   `sessionInfo.txt`). Missing CRAN packages are installed on the first run.
 2. Check `DATA_DIR` in Section 0 (or set `LAZENBY_DATA_DIR`).
 3. Start a fresh R session and source the whole script, either in RStudio or
    from a terminal:
@@ -140,3 +141,15 @@ Figure 2 (plot layout) and Figures S4–S5 (photographs) are not produced by cod
 - Growth analyses use survivors only; a dead = 0 version is Figure S6.
 - Control is shown in growth figures for reference but excluded from growth models.
 - TIFF figures are 600 dpi with LZW compression.
+- Mixed-model tests and all `emmeans`/`emtrends` results use Satterthwaite
+  degrees of freedom (set with `emm_options(lmer.df = "satterthwaite")` in
+  Section 1), so the output is the same whether or not `pbkrtest` is installed.
+
+## How to cite
+
+If you use this code, please cite the paper and the archived code and data:
+
+- Lazenby H, Chavarría Díaz MM, Cotton PA, Masselink T, Puschendorf R (in press) Companion planting and mangrove sediment
+  inoculation overcome establishment limitation in hypersaline mangrove
+  restoration. *Restoration Ecology*. DOI: TO BE ADDED
+- Code and data: Zenodo, DOI: TO BE ADDED
