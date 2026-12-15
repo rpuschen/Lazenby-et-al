@@ -161,7 +161,11 @@ Figure 2 (plot layout) and Figures S4–S5 (photographs) are not produced by cod
 
 If you use this code, please cite the paper and the archived code and data:
 
-- Lazenby H, Chavarría Díaz MM, Cotton PA, Masselink T, Puschendorf R (in press) Companion planting and mangrove sediment
+- Lazenby H, Chavarría Díaz MM, Cotton PA, Masselink T, Puschendorf R (in revision) Companion planting and mangrove sediment
   inoculation overcome establishment limitation in hypersaline mangrove
   restoration. *Restoration Ecology*. DOI: TO BE ADDED
 - Code and data: Zenodo, DOI: TO BE ADDED
+
+## Licence
+
+The code is released under the MIT licence (see [`LICENSE`](LICENSE)).
