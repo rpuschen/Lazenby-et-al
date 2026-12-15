@@ -52,11 +52,11 @@
 ##  by code.
 ##
 ##  HOW TO RUN
-##    1. Check DATA_DIR in Section 0 points to the folder holding
-##       MetadataFINAL.xlsx and Tide/ (or set LAZENBY_DATA_DIR). If that
-##       folder does not exist, the inputs are searched for in the working
-##       directory and up to three folders above it, so the script also runs
-##       when placed next to the data.
+##    1. Tell the script where the data folder (MetadataFINAL.xlsx and
+##       Tide/) is: a local_paths.R file, the LAZENBY_DATA_DIR environment
+##       variable, or a "data" folder in the working directory (Section 0).
+##       Otherwise the inputs are searched for in the working directory and
+##       up to three folders above it.
 ##    2. Restart R (Session > Restart R) so no stale objects are present.
 ##    3. Source the whole script. Missing CRAN packages are installed on the
 ##       first run. Runtime is roughly 5-10 minutes; the slowest steps are
@@ -85,23 +85,35 @@
 ## 0. CONFIGURATION -- the only section that should need editing
 ################################################################################
 
-## Data folder. The code is kept in its own git repository, separate from the
-## data, so the folder holding MetadataFINAL.xlsx and Tide/ is named here. It
-## can be overridden without editing the script by setting the environment
-## variable LAZENBY_DATA_DIR (e.g. in ~/.Renviron). If the folder does not
-## exist on this computer it is ignored and the search below is used instead.
-DATA_DIR <- c(Sys.getenv("LAZENBY_DATA_DIR"),
-              "D:/OneDrive - University of Plymouth/Students/2025/Hannah Lazenby",         # office PC
-              file.path(Sys.getenv("USERPROFILE"), "OneDrive - University of Plymouth",
-                        "Students", "2025", "Hannah Lazenby"),                             # any Windows PC
-              "~/Library/CloudStorage/OneDrive-UniversityofPlymouth/Students/2025/Hannah Lazenby")  # Mac
+## Data folder holding MetadataFINAL.xlsx and Tide/. The data are not part
+## of this repository. The folder is taken from, in order:
+##   1. LOCAL_DATA_DIR, set in an optional file "local_paths.R" kept next to
+##      this script (or in the working directory). The file is ignored by git,
+##      so each user can name their own folder(s) there without editing this
+##      script, e.g.  LOCAL_DATA_DIR <- "C:/path/to/data"
+##   2. the environment variable LAZENBY_DATA_DIR (e.g. a line in ~/.Renviron)
+##   3. a folder called "data" inside the working directory.
+## The first one that exists is used. If none does, the search in Section 1
+## is used instead.
+LOCAL_DATA_DIR <- character(0)
+script_dir <- tryCatch(dirname(normalizePath(sys.frame(1)$ofile)),   # source()
+                       error = function(e) NA_character_)
+if (is.na(script_dir)) {                                              # Rscript
+  file_arg <- sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE))
+  if (length(file_arg)) script_dir <- dirname(normalizePath(file_arg[1]))
+}
+local_file <- file.path(c(if (!is.na(script_dir)) script_dir, "."), "local_paths.R")
+local_file <- local_file[file.exists(local_file)]
+if (length(local_file)) source(local_file[1], local = TRUE)
+
+DATA_DIR <- c(LOCAL_DATA_DIR, Sys.getenv("LAZENBY_DATA_DIR"), "data")
 DATA_DIR <- DATA_DIR[nzchar(DATA_DIR) & dir.exists(DATA_DIR)][1]   # first one that exists; NA if none
 
 ## Input locations. Leave as NA to have the script look for them
 ## automatically: first in DATA_DIR, then in the working directory and up to
 ## three parent folders (so it also runs from a "Manuscript/RCode" subfolder
 ## when the data sit higher up). Otherwise give a full path, using forward
-## slashes on Windows, e.g. "D:/OneDrive - University of Plymouth/.../MetadataFINAL.xlsx".
+## slashes on Windows, e.g. "C:/path/to/data/MetadataFINAL.xlsx".
 DATA_FILE <- NA                     # MetadataFINAL.xlsx
 TIDE_DIR  <- NA                     # folder holding the NOAA tide CSVs
 OUT_DIR   <- NA                     # every output is written here; NA =
@@ -112,7 +124,7 @@ OUT_DIR   <- NA                     # every output is written here; NA =
 ## comparisons are evaluated at this date. Set explicitly rather than taken
 ## as max(date) so that adding data can never silently change the results.
 ## "2026-08-12" = full 13-census series (as reported in the manuscript)
-## "2026-05-04" = 10-census series (earlier draft)
+## "2026-05-04" = first 10 censuses only (Sep 2025 to May 2026)
 FINAL_CENSUS <- as.Date("2026-08-12")
 
 ## Key field dates (used to annotate Figures S1 and S2)
@@ -387,7 +399,7 @@ print(table(final_dat$treatment, final_dat$survival, dnn = c("", "alive")))
 
 
 ################################################################################
-## 4. (reserved: Figure 1 site map is produced in Section 17)
+## 4. SITE MAP: see Section 17 (run last, as it needs an internet connection)
 ################################################################################
 
 
@@ -672,7 +684,7 @@ print(pairs(leaf_slopes))
 ## separate them. Instead, within-individual height increments between
 ## consecutive censuses are related to monthly rainfall, and age is tested
 ## after adjusting for census and plant size.
-## Not reported in the current manuscript draft; retained for completeness.
+## Not reported in the paper; kept as a supplementary check.
 ################################################################################
 section("8. SEASONALITY OF GROWTH INCREMENTS (supplementary)")
 
@@ -1127,9 +1139,8 @@ if (RUN_TIDES) {
 ## the experimental plot and the OMI donor (reference) site.
 ## Inset: Esri World Street Map (zoom 8) showing location in NW Costa Rica.
 ## Tiles are downloaded once and cached in OUT_DIR/tile_cache.
-## Non-ASCII characters are written as Unicode escapes so the labels render
-## correctly whatever the system encoding (í = i-acute, á =
-## a-acute, ° = degree sign).
+## Accented letters and the degree sign are written as Unicode escapes
+## (\u00ed, \u00e1, \u00b0) so the labels render on any system encoding.
 ################################################################################
 if (RUN_MAP) {
   section("17. SITE MAP")

@@ -24,27 +24,39 @@ pneumatophores.
 
 ## Code and data are kept apart
 
-The repository holds **code only**. The data stay in a separate folder that is
-not under version control:
+The repository holds **code only**. The data are archived separately (see
+How to cite) and are not under version control. Put them in one folder:
 
 ```
-<DATA_DIR>/                     e.g. D:/OneDrive - .../Hannah Lazenby
+<data folder>/
 ├── MetadataFINAL.xlsx          sheets: rawdata, precipitationdata, readme
 ├── Tide/                       NOAA CO-OPS tide predictions, station 9684403
 │   └── CO-OPS__9684403__pr*.csv
 └── output/                     written by the script (figures, tables, log)
 ```
 
-The script finds the data folder through `DATA_DIR` in Section 0. To use a
-different location without editing the script, set an environment variable,
-for example in `~/.Renviron`:
+Then tell the script where that folder is, in one of these ways:
 
-```
-LAZENBY_DATA_DIR=C:/path/to/data
-```
+- **Simplest:** name the folder `data` and place it inside the repository
+  folder (it is ignored by git), then run the script from the repository
+  folder.
+- **Anywhere else:** set the environment variable `LAZENBY_DATA_DIR`. Open
+  your R environment file with `usethis::edit_r_environ()` (or
+  `file.edit("~/.Renviron")`), add one line such as
 
-If `DATA_DIR` does not exist, the script searches the working directory and up
-to three parent folders instead, so it also runs when copied next to the data.
+  ```
+  LAZENBY_DATA_DIR="C:/path/to/data"
+  ```
+
+  and restart R.
+- **Per computer, without editing the script:** create a file
+  `local_paths.R` next to the script containing, for example,
+  `LOCAL_DATA_DIR <- "C:/path/to/data"`. Several folders can be listed with
+  `c(...)`; the first that exists is used. The file is ignored by git.
+
+If none of these is found, the script searches the working directory and up to
+three parent folders for `MetadataFINAL.xlsx`, so it also runs when copied
+next to the data.
 
 The NOAA tide files are freely available from
 <https://tidesandcurrents.noaa.gov> (station 9684403, Puntarenas) and are not
@@ -54,7 +66,7 @@ redistributed.
 
 1. Install R (≥ 4.3; the published results were produced with R 4.6.1, see
    `sessionInfo.txt`). Missing CRAN packages are installed on the first run.
-2. Check `DATA_DIR` in Section 0 (or set `LAZENBY_DATA_DIR`).
+2. Put the data in `data/` or set `LAZENBY_DATA_DIR` (see above).
 3. Start a fresh R session and source the whole script, either in RStudio or
    from a terminal:
    ```

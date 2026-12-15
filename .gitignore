@@ -12,6 +12,24 @@ output/
 # Excel lock files
 ~$*
 
+# Data are kept outside the repository (see README); never commit them
+*.xlsx
+*.xls
+*.csv
+Tide/
+data/
+
+# Each computer's own data path (see README)
+local_paths.R
+
+# Local notes and editor/OS files
+CLAUDE.md
+DIARY.md
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini
+
 # User-specific files
 .Ruserdata
 
