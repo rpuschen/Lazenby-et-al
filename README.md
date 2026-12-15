@@ -164,7 +164,8 @@ If you use this code, please cite the paper and the archived code and data:
 - Lazenby H, Chavarría Díaz MM, Cotton PA, Masselink T, Puschendorf R (in revision) Companion planting and mangrove sediment
   inoculation overcome establishment limitation in hypersaline mangrove
   restoration. *Restoration Ecology*. DOI: TO BE ADDED
-- Code and data: Zenodo, DOI: TO BE ADDED
+- Code: Zenodo, https://doi.org/10.5281/zenodo.25240745
+- Data: Zenodo, DOI: TO BE ADDED
 
 ## Licence
 
